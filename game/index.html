@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanternfall — a duel of three lanes</title>
+<meta name="description" content="Lanternfall: an original card duel. Split your hand across three lanes, read the Croupier's lean, and keep your light burning.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand"><span class="brand-flame">✦</span> LANTERNFALL <span class="brand-sub">a duel of three lanes</span></div>
+    <div id="round-pips" aria-label="Round progress"></div>
+    <nav class="top-actions">
+      <button id="btn-help" type="button">How to play <kbd>H</kbd></button>
+      <button id="btn-mute" type="button">Sound <kbd>M</kbd></button>
+      <button id="btn-restart" type="button">Restart <kbd>R</kbd></button>
+    </nav>
+  </header>
+
+  <div id="layout">
+    <main id="table" aria-label="Lanternfall card table">
+      <section id="foe-row" class="hero-row"></section>
+      <section id="lanes" aria-label="The three lanes"></section>
+      <section id="player-row" class="hero-row"></section>
+      <section id="hand" aria-label="Your hand"></section>
+    </main>
+
+    <aside id="rail">
+      <div id="intent-card" class="rail-card"></div>
+      <div class="rail-card" id="affinity-card">
+        <h3>Reading the table</h3>
+        <ul>
+          <li><b class="c-ember">▲ Ember</b> <b class="c-tide">● Tide</b> <b class="c-thorn">◆ Thorn</b> — a card in its own suit's lane gets <b>+2 power</b>.</li>
+          <li>Each lane clash deals the power difference, capped at <b>6</b>.</li>
+          <li>Win more lanes than the Croupier to <b>draw a card</b>.</li>
+          <li>Burn one card a round for <b>+1 lantern</b> (<kbd>B</kbd>).</li>
+        </ul>
+      </div>
+      <div class="rail-card" id="log-card">
+        <h3>Table talk</h3>
+        <ol id="log" aria-live="polite"></ol>
+      </div>
+    </aside>
+  </div>
+
+  <div id="overlay"></div>
+  <div id="floaters" aria-hidden="true"></div>
+  <p id="status" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
